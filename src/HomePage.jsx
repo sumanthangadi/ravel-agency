@@ -45,10 +45,18 @@ export default function HomePage() {
   }, []);
 
   // Calculate text overlay opacities
-  // fades in from start to start+0.05, stays 1, fades out from end-0.05 to end
   const getOverlayOpacity = (progress, start, end) => {
-    if (progress < start || progress > end) return 0;
+    if (progress > end) return 0;
+    
     const fadeDuration = 0.05;
+    
+    // If it's the very first overlay (start === 0), it should be visible immediately
+    if (start === 0 && progress < end - fadeDuration) {
+      return 1;
+    }
+
+    if (progress < start) return 0;
+
     if (progress < start + fadeDuration) {
       return (progress - start) / fadeDuration;
     }
